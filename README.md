@@ -1,14 +1,30 @@
 # ORBIT Ajo Protocol — Backend
 
-Node/TypeScript backend for the ORBIT Ajo Protocol: an indexer that mirrors
-on-chain orbit-contract/orbit-factory events into Postgres, a REST API for
-reading orbit state and building unsigned transactions, a WebSocket feed for
+Part of the [ORBIT Ajo Protocol](https://github.com/ORBIT-Ajo-Protocol) —
+a rotating savings & credit association (ROSCA / "Ajo") built on Stellar
+Soroban with staked collateral and member-voted default slashing. See also:
+[orbit-contracts](https://github.com/ORBIT-Ajo-Protocol/orbit-contracts)
+(the Soroban smart contracts this backend talks to) and
+[orbit-frontend](https://github.com/ORBIT-Ajo-Protocol/orbit-frontend) (the
+demo UI — not yet wired to this backend; see its README for status).
+
+Node/TypeScript backend: an indexer that mirrors on-chain
+orbit-contract/orbit-factory events into Postgres, a REST API for reading
+orbit state and building unsigned transactions, a WebSocket feed for
 real-time updates, and a mock SEP-24 anchor for the NGN↔USDC demo flow.
 
 **Non-custodial by design** — this backend never holds member private keys.
 Write endpoints (`POST /api/orbits/:address/tx`, `POST /api/factory/tx`)
 simulate and return *unsigned* transaction XDR; the caller's own wallet signs
 it, then submits via `POST /api/tx/submit`.
+
+## Status
+
+Live and tested end-to-end against Stellar testnet: the indexer, all REST
+routes, and the mock SEP-24 deposit have each been exercised against real
+deployed contracts (see [orbit-contracts](https://github.com/ORBIT-Ajo-Protocol/orbit-contracts)
+for current addresses). Not yet consumed by the frontend — `orbit-frontend`
+still runs on its original simulated flows.
 
 ## Layout
 
